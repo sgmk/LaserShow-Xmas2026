@@ -1,0 +1,18 @@
+{
+  "invert_x": true,
+  "invert_y": false,
+  "swap_rb": true,
+  "white_reference_rgb": [
+    120,
+    70,
+    60
+  ],
+  "channel_scale": {
+    "r": 1.0,
+    "g": 0.5833,
+    "b": 0.5
+  },
+  "default_pps": 33000,
+  "default_scale": 0.53,
+  "default_density": 0.95
+}

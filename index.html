@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SGMK X-MAS UMTRUNK 2026 // Laser Show Archive</title>
+<style>
+  :root {
+    --bg: #080a0d;
+    --panel: #11151b;
+    --panel-hi: #171d26;
+    --border: #25303c;
+    --text: #e6edf3;
+    --muted: #8696a7;
+    --red: #e6192e;
+    --green: #39ff14;
+    --amber: #ffaa22;
+    --cyan: #00e5ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image:
+      linear-gradient(rgba(57, 255, 20, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(57, 255, 20, 0.025) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--text);
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    min-height: 100vh;
+  }
+  header {
+    border-bottom: 2px solid var(--border);
+    background: #0c0f14;
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .sgmk-mark { position: relative; width: 40px; height: 40px; flex-shrink: 0; }
+  .sgmk-mark .sq-big { position: absolute; top: 0; right: 0; width: 28px; height: 28px; background: #fff; }
+  .sgmk-mark .sq-red { position: absolute; bottom: 0; left: 0; width: 12px; height: 12px; background: var(--red); box-shadow: 0 0 12px rgba(230,25,46,.75); }
+  .title { font-size: 18px; font-weight: 800; letter-spacing: .08em; color: #fff; }
+  .sub { font-size: 11px; color: var(--amber); letter-spacing: .12em; margin-top: 3px; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .link-btn {
+    text-decoration: none;
+    color: var(--cyan);
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+  }
+  .link-btn:hover { border-color: var(--green); color: var(--green); }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 22px 24px 48px; }
+  .hero {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 22px;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } }
+  .hero img {
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 1/1;
+    display: block;
+    background: #040508;
+    border: 1px solid #26352c;
+    cursor: pointer;
+  }
+  .hero h2 { margin: 0 0 8px; font-size: 16px; color: var(--green); letter-spacing: .08em; }
+  .hero p { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: #cbd6e2; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 11px;
+    padding: 4px 9px;
+    background: #0b0e12;
+    border: 1px solid var(--border);
+    color: var(--amber);
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .search {
+    background: #0b0e12;
+    border: 1px solid var(--border);
+    color: var(--green);
+    font-family: inherit;
+    font-size: 13px;
+    padding: 9px 12px;
+    width: 320px;
+    max-width: 100%;
+    outline: none;
+  }
+  .search:focus { border-color: var(--green); }
+  .count { font-size: 12px; color: var(--muted); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 10px;
+    transition: border-color .12s ease, transform .12s ease;
+    cursor: pointer;
+  }
+  .card:hover { border-color: var(--green); transform: translateY(-2px); }
+  .card img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    display: block;
+    background: #040508;
+    border: 1px solid #1b242c;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 12px;
+  }
+  .meta b { color: #fff; }
+  .meta .num { color: var(--amber); margin-right: 4px; }
+  .meta .kb { color: var(--muted); font-size: 10px; flex-shrink: 0; }
+  .desc { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+  .modal {
+    position: fixed; inset: 0;
+    background: rgba(4, 6, 10, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 999;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    background: var(--panel);
+    border: 2px solid var(--green);
+    padding: 18px;
+    max-width: 560px;
+    width: 100%;
+    text-align: center;
+  }
+  .modal-box img {
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 1/1;
+    background: #040508;
+    border: 1px solid var(--border);
+  }
+  .modal-title { font-size: 15px; font-weight: 800; color: var(--green); margin: 12px 0 4px; }
+  .modal-desc { font-size: 12px; color: #cbd6e2; margin-bottom: 14px; }
+  .modal-actions { display: flex; justify-content: center; gap: 10px; }
+  .btn {
+    cursor: pointer;
+    text-decoration: none;
+    background: var(--panel-hi);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 14px;
+  }
+  .btn:hover { border-color: var(--amber); color: var(--amber); }
+  footer {
+    text-align: center;
+    padding: 26px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  footer a { color: var(--cyan); text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="sgmk-mark" aria-hidden="true">
+      <div class="sq-big"></div>
+      <div class="sq-red"></div>
+    </div>
+    <div>
+      <div class="title">SGMK X-MAS UMTRUNK 2026 // LASER SHOW</div>
+      <div class="sub">HELIOS ILDA DAC · 46 LIVE-CODED VECTOR VISUALS · PONYHOF34 ZÜRICH</div>
+    </div>
+  </div>
+  <div class="links">
+    <a class="link-btn" href="https://github.com/sgmk/LaserShow-Xmas2026" target="_blank">GitHub Repo</a>
+    <a class="link-btn" href="https://mechatronicart.ch/sgmk-x-mas-umtrunk-2026/" target="_blank">SGMK Event</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <img src="gifs/00_SGMK_XMAS_2026_SHOWREEL.gif" alt="SGMK X-Mas Umtrunk 2026 Showreel"
+         onclick="openModal({num:'00',name:'Full-Night Showreel (46 Visuals)',desc:'460-frame compilation of every visual prompted & projected live during SGMK X-Mas Umtrunk 2026 @ Ponyhof34',src:'gifs/00_SGMK_XMAS_2026_SHOWREEL.gif'})" />
+    <div>
+      <h2>● FULL-NIGHT LIVE LASER ARCHIVE (12–13 DEC 2026)</h2>
+      <p>
+        Created live on site at <strong>Ponyhof34, Zürich</strong> during the SGMK X-Mas Umtrunk 2026.
+        Powered by a USB <strong>Helios ILDA Laser DAC</strong> on Ubuntu with a custom Python vector engine,
+        a synced <strong>Rich Terminal CLI</strong> + <strong>WebSocket Phone Deck</strong>, and zero-restart hot-reloading —
+        allowing guests to call out wild visual ideas all night long and watch them hit the wall seconds later.
+      </p>
+      <div class="chips">
+        <span class="chip">46 Animated Vector Scenes</span>
+        <span class="chip">Helios ILDA USB DAC</span>
+        <span class="chip">33 kpps Galvos</span>
+        <span class="chip">Live Hot-Reload Python</span>
+        <span class="chip">Click any GIF to zoom / download</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <input id="search" class="search" type="text" placeholder="Filter visuals (e.g. pony, 4d, star wars, mario, fuchs)..." oninput="renderGrid()" />
+    <div id="count" class="count">Showing 46 of 46 visuals</div>
+  </div>
+
+  <div id="grid" class="grid"></div>
+</div>
+
+<div id="modal" class="modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <img id="mImg" src="" alt="" />
+    <div id="mTitle" class="modal-title"></div>
+    <div id="mDesc" class="modal-desc"></div>
+    <div class="modal-actions">
+      <a id="mDl" class="btn" href="" download>Download GIF</a>
+      <button class="btn" onclick="closeModal()">Close (ESC)</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="https://mechatronicart.ch" target="_blank">SGMK — Schweizerische Gesellschaft für Mechatronische Kunst</a>
+  · Source code on <a href="https://github.com/sgmk/LaserShow-Xmas2026" target="_blank">github.com/sgmk/LaserShow-Xmas2026</a>
+</footer>
+
+<script>
+const ITEMS = [{"num": "01", "id": "sgmk_mark", "name": "SGMK Mark", "desc": "Swiss Constructivist emblem + gear", "src": "gifs/01_sgmk_mark.gif", "kb": 448}, {"num": "02", "id": "xmas_tree", "name": "CRT X-Mas Tree", "desc": "Flyer oscilloscope tree + twinkling star", "src": "gifs/02_xmas_tree.gif", "kb": 647}, {"num": "03", "id": "mecha_bot", "name": "Mecha-Bot", "desc": "Antler robot + LED eyes + synth mouth", "src": "gifs/03_mecha_bot.gif", "kb": 558}, {"num": "04", "id": "snowflake", "name": "Snowflake", "desc": "Spinning calibrated white/cyan crystal", "src": "gifs/04_snowflake.gif", "kb": 841}, {"num": "05", "id": "gears", "name": "Mecha Gears", "desc": "Interlocking counter-rotating cogwheels", "src": "gifs/05_gears.gif", "kb": 852}, {"num": "06", "id": "lissajous", "name": "Synth Scope", "desc": "Evolving modular XY Lissajous waves", "src": "gifs/06_lissajous.gif", "kb": 877}, {"num": "07", "id": "tunnel", "name": "Beam Tunnel", "desc": "Spinning rave vortex polygons", "src": "gifs/07_tunnel.gif", "kb": 846}, {"num": "08", "id": "text", "name": "Live Text", "desc": "Custom banner / Ponyhof34 program cues", "src": "gifs/08_text.gif", "kb": 878}, {"num": "09", "id": "pony", "name": "Rainbow Pony", "desc": "Galloping Ponyhof34 rainbow pony", "src": "gifs/09_pony.gif", "kb": 612}, {"num": "10", "id": "hearts", "name": "Flying Hearts", "desc": "Swarm of pulsing kawaii hearts", "src": "gifs/10_hearts.gif", "kb": 644}, {"num": "11", "id": "unicorns", "name": "Unicorn Rainbow", "desc": "Einhörner rennen über den Regenbogen", "src": "gifs/11_unicorns.gif", "kb": 814}, {"num": "12", "id": "underworld", "name": "X-Mas Underworld", "desc": "Krampus, Höllenfeuer & Rauhnächte (3 Ep.)", "src": "gifs/12_underworld.gif", "kb": 1632}, {"num": "13", "id": "rudolph", "name": "Rudolph 3x Jump", "desc": "Dreifacher Hindernissprung von Rudolph", "src": "gifs/13_rudolph.gif", "kb": 395}, {"num": "14", "id": "elephant_falls", "name": "Elefant Wasserfall", "desc": "Wasserfall + abspringender Elefant!", "src": "gifs/14_elephant_falls.gif", "kb": 644}, {"num": "15", "id": "hippo_unicorn", "name": "Flug-Nilpferd", "desc": "Fliegendes Nilpferd mit Einhorn & Flügeln", "src": "gifs/15_hippo_unicorn.gif", "kb": 543}, {"num": "16", "id": "triceratops", "name": "Triceratops", "desc": "Knabbert Zuckerrohr & rennt aus der Prärie!", "src": "gifs/16_triceratops.gif", "kb": 477}, {"num": "17", "id": "moonset", "name": "Monduntergang", "desc": "Viele funkelnde Sterne & Monduntergang", "src": "gifs/17_moonset.gif", "kb": 945}, {"num": "18", "id": "mario_dance", "name": "Super Mario Dance", "desc": "Super Mario am Tanzen + Münze & Stern!", "src": "gifs/18_mario_dance.gif", "kb": 525}, {"num": "19", "id": "la_linea", "name": "La Linea", "desc": "Laufende Linie mit Unterbruch am Boden", "src": "gifs/19_la_linea.gif", "kb": 520}, {"num": "20", "id": "mosquito_strobe", "name": "Strobo-Stechmücke", "desc": "Stroboskop-Spirale mit Stechmücke", "src": "gifs/20_mosquito_strobe.gif", "kb": 699}, {"num": "21", "id": "mario_memorial", "name": "Mario Memorial", "desc": "In memory of Mario Purkathofer (1974-2026)", "src": "gifs/21_mario_memorial.gif", "kb": 1350}, {"num": "22", "id": "concert_show", "name": "Concert Laser Show", "desc": "Festival-Beams: Liquid Sky, Fächer & Tunnel", "src": "gifs/22_concert_show.gif", "kb": 1426}, {"num": "23", "id": "water_waves", "name": "Wasser & Wellen", "desc": "Wassertropfen, Wellenringe & Ozeanwellen", "src": "gifs/23_water_waves.gif", "kb": 679}, {"num": "24", "id": "outrun", "name": "Outrun 1986", "desc": "Synthwave Sunset, 3D Neon Grid & Mountains", "src": "gifs/24_outrun.gif", "kb": 958}, {"num": "25", "id": "star_wars", "name": "Star Wars Vector", "desc": "Atari XY Vector Arcade: TIEs & Trench Run!", "src": "gifs/25_star_wars.gif", "kb": 1168}, {"num": "26", "id": "chocolate", "name": "Schokolade", "desc": "Schweizer Schoggi-Tafel + abbrechendes Stückli", "src": "gifs/26_chocolate.gif", "kb": 549}, {"num": "27", "id": "squirrel_sun", "name": "Eichhörnchen", "desc": "Eichhörnchen ruft der strahlenden Sonne zu", "src": "gifs/27_squirrel_sun.gif", "kb": 666}, {"num": "28", "id": "nonexistent_world", "name": "Unmögliche Welt", "desc": "Psychedelische Welt, die es nicht gibt", "src": "gifs/28_nonexistent_world.gif", "kb": 966}, {"num": "29", "id": "eternal_warp", "name": "Ewige Beschleunigung", "desc": "Shepard-Starfield: immer schneller, ohne schneller zu werden!", "src": "gifs/29_eternal_warp.gif", "kb": 724}, {"num": "30", "id": "eng_dead", "name": "Engineering is Dead", "desc": "Programmer-Roast: RIP Coders & Just Prompt!", "src": "gifs/30_eng_dead.gif", "kb": 945}, {"num": "31", "id": "moose_candle_tree", "name": "Kerzenbaum & Elch", "desc": "Laubbaum voller Christkerzen + Elch!", "src": "gifs/31_moose_candle_tree.gif", "kb": 759}, {"num": "32", "id": "kinetic_stripes", "name": "Kinetic Stripes", "desc": "Offene Stripes: horiz/vert, innen↔außen", "src": "gifs/32_kinetic_stripes.gif", "kb": 994}, {"num": "33", "id": "snake_arcade", "name": "Arcade Snake", "desc": "Retro-Snake jagt & frisst glühende Snacks!", "src": "gifs/33_snake_arcade.gif", "kb": 426}, {"num": "34", "id": "pink_panther", "name": "Rosaroter Panther", "desc": "Auf Zehenspitzen + Pinsel in Aktion!", "src": "gifs/34_pink_panther.gif", "kb": 733}, {"num": "35", "id": "cube_6d", "name": "6D Hypercube", "desc": "Echter 6-dimensionaler Würfel (Hexerakt) in Bewegung!", "src": "gifs/35_cube_6d.gif", "kb": 971}, {"num": "36", "id": "silly_doodle", "name": "Silly Doodle", "desc": "Cheeky childish notebook doodle", "src": "gifs/36_silly_doodle.gif", "kb": 405}, {"num": "37", "id": "clitoris_3d", "name": "3D Rainbow Clitoris", "desc": "Anatomische 3D-Klitoris rotierend in Regenbogenfarben", "src": "gifs/37_clitoris_3d.gif", "kb": 676}, {"num": "38", "id": "rocket_moon", "name": "Mondrakete", "desc": "Rakete fliegt zum Mond + Landung!", "src": "gifs/38_rocket_moon.gif", "kb": 622}, {"num": "39", "id": "sleeping_rose", "name": "Schlafende Rose", "desc": "Sanft atmende schlafende Rose mit Zzz", "src": "gifs/39_sleeping_rose.gif", "kb": 592}, {"num": "40", "id": "moire_grids", "name": "Moiré Grids", "desc": "Overlapping dense grids scaling slowly", "src": "gifs/40_moire_grids.gif", "kb": 1434}, {"num": "41", "id": "fox_bbq", "name": "Fuchs Grillt Huhn", "desc": "Fuchs im Wald am Lagerfeuer grillt ein Huhn!", "src": "gifs/41_fox_bbq.gif", "kb": 799}, {"num": "42", "id": "graveyard_fireflies", "name": "Glühwürmchen Friedhof", "desc": "Tanzende Glühwürmchen über dem Friedhof", "src": "gifs/42_graveyard_fireflies.gif", "kb": 851}, {"num": "43", "id": "pink_flamingo", "name": "Pink Flamingo", "desc": "Lustiger rosa Flamingo tanzt auf einem Bein!", "src": "gifs/43_pink_flamingo.gif", "kb": 637}, {"num": "44", "id": "machine_hall_rave", "name": "Machine Hall Rave", "desc": "Party people & animals dancing in a machine hall!", "src": "gifs/44_machine_hall_rave.gif", "kb": 1195}, {"num": "45", "id": "omega_attraktor", "name": "Omega Attraktor", "desc": "Live Synth Set + Strange Attractor & Psychedelic Visuals", "src": "gifs/45_omega_attraktor.gif", "kb": 693}, {"num": "46", "id": "polytope_4d", "name": "4D Polytopes (W-Color)", "desc": "16-Cell, Tesseract & 5-Cell: 4th dimension encoded in color!", "src": "gifs/46_polytope_4d.gif", "kb": 1102}];
+
+function renderGrid() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const filtered = ITEMS.filter(it =>
+    !q || it.name.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q) || it.id.toLowerCase().includes(q) || it.num.includes(q)
+  );
+  document.getElementById('count').textContent = `Showing ${filtered.length} of ${ITEMS.length} visuals`;
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  filtered.forEach(it => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.onclick = () => openModal(it);
+    card.innerHTML = `
+      <img src="${it.src}" alt="${it.name}" loading="lazy" />
+      <div class="meta"><b><span class="num">${it.num}</span>${it.name}</b><span class="kb">${it.kb} KB</span></div>
+      <div class="desc">${it.desc}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function openModal(it) {
+  document.getElementById('mImg').src = it.src;
+  document.getElementById('mTitle').textContent = `${it.num} · ${it.name}`;
+  document.getElementById('mDesc').textContent = it.desc;
+  document.getElementById('mDl').href = it.src;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+renderGrid();
+</script>
+</body>
+</html>

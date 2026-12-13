@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SGMK X-MAS UMTRUNK 2026 // LASER DECK</title>
+<style>
+  :root {
+    --bg: #0a0c0f;
+    --panel: #11151a;
+    --panel-hi: #171d24;
+    --border: #26313c;
+    --text: #e6edf3;
+    --muted: #7f8fa0;
+    --sgmk-red: #e6192e;
+    --phosphor: #39ff14;
+    --amber: #ffaa22;
+    --cyan: #00e5ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image:
+      linear-gradient(rgba(57, 255, 20, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(57, 255, 20, 0.025) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--text);
+    font-family: "JetBrains Mono", "Fira Code", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    min-height: 100vh;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 20px;
+    background: #0d1014;
+    border-bottom: 2px solid var(--border);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  /* Official SGMK Swiss Constructivist dual-square emblem */
+  .sgmk-mark {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+  .sgmk-mark .sq-big {
+    position: absolute;
+    top: 0; right: 0;
+    width: 26px; height: 26px;
+    background: #ffffff;
+  }
+  .sgmk-mark .sq-red {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 11px; height: 11px;
+    background: var(--sgmk-red);
+    box-shadow: 0 0 10px rgba(230, 25, 46, 0.7);
+  }
+  .brand-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #fff;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 0.12em;
+    margin-top: 2px;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    font-size: 11px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .pill.ok { border-color: rgba(57, 255, 20, 0.45); color: var(--phosphor); }
+  .pill.warn { border-color: rgba(255, 170, 34, 0.5); color: var(--amber); }
+
+  #armBtn {
+    cursor: pointer;
+    border: 2px solid var(--sgmk-red);
+    background: rgba(230, 25, 46, 0.16);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    padding: 10px 18px;
+    transition: all 0.12s ease;
+    text-transform: uppercase;
+  }
+  #armBtn.armed {
+    border-color: var(--phosphor);
+    background: rgba(57, 255, 20, 0.18);
+    color: var(--phosphor);
+    box-shadow: 0 0 18px rgba(57, 255, 20, 0.35);
+  }
+  #armBtn:hover { filter: brightness(1.15); }
+
+  main {
+    display: grid;
+    grid-template-columns: minmax(320px, 470px) 1fr;
+    gap: 16px;
+    padding: 16px 20px 28px;
+    max-width: 1380px;
+    margin: 0 auto;
+  }
+  @media (max-width: 920px) {
+    main { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #1d252e;
+  }
+  .card-title span.tag {
+    color: var(--amber);
+    font-weight: 600;
+  }
+
+  /* CRT Scope */
+  .scope-wrap {
+    position: relative;
+    background: #040605;
+    border: 2px solid #223028;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.9);
+  }
+  .scope-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events: none;
+  }
+  canvas#scope {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .standby-badge {
+    position: absolute;
+    top: 10px; left: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    padding: 4px 8px;
+    background: rgba(230, 25, 46, 0.85);
+    color: #fff;
+  }
+  .standby-badge.live {
+    background: rgba(57, 255, 20, 0.2);
+    border: 1px solid var(--phosphor);
+    color: var(--phosphor);
+  }
+  .telemetry {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .stat {
+    background: #0b0e12;
+    border: 1px solid #1d252e;
+    padding: 7px 8px;
+    text-align: center;
+  }
+  .stat .k { font-size: 9px; color: var(--muted); letter-spacing: 0.12em; }
+  .stat .v { font-size: 14px; font-weight: 700; color: var(--cyan); margin-top: 2px; }
+
+  .vu-bar-wrap {
+    height: 8px;
+    background: #0a0e11;
+    border: 1px solid #1f2a33;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  .vu-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--phosphor), var(--amber), var(--sgmk-red));
+    transition: width 0.05s linear;
+  }
+
+  /* Scene Grid */
+  .scene-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .scene-pad {
+    cursor: pointer;
+    background: var(--panel-hi);
+    border: 1px solid var(--border);
+    padding: 12px 10px;
+    text-align: left;
+    color: var(--text);
+    font-family: inherit;
+    transition: all 0.12s ease;
+    position: relative;
+  }
+  .scene-pad:hover { border-color: var(--cyan); background: #1a232d; }
+  .scene-pad.active {
+    border-color: var(--phosphor);
+    background: rgba(57, 255, 20, 0.1);
+    box-shadow: 0 0 14px rgba(57, 255, 20, 0.22);
+  }
+  .scene-pad .hotkey {
+    position: absolute;
+    top: 7px; right: 8px;
+    font-size: 10px;
+    color: var(--amber);
+    border: 1px solid rgba(255, 170, 34, 0.35);
+    padding: 1px 5px;
+  }
+  .scene-pad .sname { font-size: 13px; font-weight: 700; color: #fff; padding-right: 22px; }
+  .scene-pad .sdesc { font-size: 10px; color: var(--muted); margin-top: 5px; line-height: 1.35; }
+
+  /* Cues & Custom Text */
+  .text-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  input[type="text"] {
+    flex: 1;
+    background: #0a0d11;
+    border: 1px solid var(--border);
+    color: var(--phosphor);
+    font-family: inherit;
+    font-size: 13px;
+    padding: 9px 10px;
+    outline: none;
+  }
+  input[type="text"]:focus { border-color: var(--phosphor); }
+  .btn {
+    cursor: pointer;
+    background: var(--panel-hi);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 8px 12px;
+    text-transform: uppercase;
+  }
+  .btn:hover { border-color: var(--amber); color: var(--amber); }
+  .btn.primary { border-color: var(--phosphor); color: var(--phosphor); }
+  .btn.active { background: rgba(0, 229, 255, 0.14); border-color: var(--cyan); color: var(--cyan); }
+  .btn.red { border-color: var(--sgmk-red); color: var(--sgmk-red); }
+
+  .cue-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .cue-btn {
+    cursor: pointer;
+    background: #0d1217;
+    border: 1px solid #283440;
+    color: #d8e2ec;
+    font-family: inherit;
+    font-size: 11px;
+    padding: 6px 9px;
+    letter-spacing: 0.05em;
+  }
+  .cue-btn:hover { border-color: var(--amber); color: var(--amber); }
+
+  /* Sliders */
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .ctrl {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ctrl-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .ctrl-head .val { color: #fff; font-weight: 700; }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--phosphor);
+    cursor: pointer;
+  }
+  input[type="range"].r-slider { accent-color: #ff3b4e; }
+  input[type="range"].g-slider { accent-color: #39ff14; }
+  input[type="range"].b-slider { accent-color: #3a8dff; }
+
+  .toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #1d252e;
+  }
+  .toast {
+    font-size: 11px;
+    color: var(--phosphor);
+    margin-left: auto;
+    align-self: center;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="sgmk-mark" aria-hidden="true">
+      <div class="sq-big"></div>
+      <div class="sq-red"></div>
+    </div>
+    <div>
+      <div class="brand-title">SGMK X-MAS UMTRUNK 2026</div>
+      <div class="brand-sub">HELIOS ILDA LASER DECK // PONYHOF34 ZÜRICH</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div id="dacPill" class="pill">DAC: CONNECTING...</div>
+    <button id="armBtn" onclick="toggleLaser()">● STANDBY (CLICK OR SPACE TO ARM)</button>
+  </div>
+</header>
+
+<main>
+  <!-- LEFT COLUMN: CRT Preview + Program Cues -->
+  <div>
+    <div class="card">
+      <div class="card-title">
+        <span>CRT Vector Monitor</span>
+        <span class="tag" id="sceneTag">SGMK_MARK</span>
+      </div>
+      <div class="scope-wrap">
+        <canvas id="scope" width="520" height="520"></canvas>
+        <div id="standbyBadge" class="standby-badge">BLACKOUT / STANDBY</div>
+      </div>
+      <div class="telemetry">
+        <div class="stat"><div class="k">FPS</div><div class="v" id="tFps">0.0</div></div>
+        <div class="stat"><div class="k">POINTS</div><div class="v" id="tPts">0</div></div>
+        <div class="stat"><div class="k">SCAN RATE</div><div class="v" id="tPps">20k</div></div>
+        <div class="stat"><div class="k">AUDIO</div><div class="v" id="tAudio">OFF</div></div>
+      </div>
+      <div class="vu-bar-wrap"><div class="vu-bar" id="vuBar"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Live Text &amp; Tonight's Program Cues</span>
+        <span class="tag">USE \n FOR 2 LINES</span>
+      </div>
+      <div class="text-row">
+        <input id="customText" type="text" maxlength="36" placeholder="SGMK\nX-MAS" />
+        <button class="btn primary" onclick="sendCustomText()">Project</button>
+      </div>
+      <div class="cue-grid" id="cueGrid"></div>
+      <div class="toggles" style="margin-top:10px;padding-top:10px;">
+        <button id="cueLoopBtn" class="btn" onclick="toggleFlag('cue_loop')">Loop All Texts: OFF</button>
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);">
+          <span>Hold:</span>
+          <input id="cueInt" type="range" min="2" max="20" step="0.5" value="4.5" style="width:100px"
+                 oninput="sendUpdate({cue_interval: parseFloat(this.value)})" />
+          <span id="cueIntVal" style="color:#fff;min-width:30px;">4.5s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN: Scene Pads + Hardware/Calibration Rack -->
+  <div>
+    <div class="card">
+      <div class="card-title">
+        <span>Scene Deck (Keys 1–9)</span>
+        <span class="tag">BLINKESHIT READY</span>
+      </div>
+      <div class="scene-grid" id="sceneGrid"></div>
+      <div class="toggles">
+        <button id="autoBtn" class="btn" onclick="toggleFlag('auto_mode')">Auto-Show: OFF</button>
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);">
+          <span>Interval:</span>
+          <input id="autoInt" type="range" min="4" max="45" step="1" value="12" style="width:110px"
+                 oninput="sendUpdate({auto_interval: parseFloat(this.value)})" />
+          <span id="autoIntVal" style="color:#fff;min-width:26px;">12s</span>
+        </div>
+        <button id="audioBtn" class="btn" onclick="toggleFlag('audio_reactive')">Audio Reactive: OFF</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Hardware &amp; Galvo Output</span>
+        <span class="tag">SAFE LIMITS ACTIVE</span>
+      </div>
+      <div class="slider-grid">
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Master Brightness</span><span class="val" id="vBright">40%</span></div>
+          <input id="sBright" type="range" min="0.08" max="1.0" step="0.02" value="0.40"
+                 oninput="sendUpdate({brightness: parseFloat(this.value)})" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Scan Size (Scale)</span><span class="val" id="vScale">45%</span></div>
+          <input id="sScale" type="range" min="0.15" max="0.90" step="0.02" value="0.45"
+                 oninput="sendUpdate({scale: parseFloat(this.value)})" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Scan Rate (PPS)</span><span class="val" id="vPps">25000</span></div>
+          <input id="sPps" type="range" min="12000" max="45000" step="1000" value="25000"
+                 oninput="sendUpdate({pps: parseInt(this.value, 10)})" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Flicker ↔ Sharpness</span><span class="val" id="vDensity">35%</span></div>
+          <input id="sDensity" type="range" min="0.0" max="1.0" step="0.05" value="0.35"
+                 oninput="sendUpdate({density: parseFloat(this.value)})" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Animation Speed</span><span class="val" id="vSpeed">1.0x</span></div>
+          <input id="sSpeed" type="range" min="0.2" max="2.5" step="0.1" value="1.0"
+                 oninput="sendUpdate({speed: parseFloat(this.value)})" />
+        </div>
+      </div>
+
+      <div class="card-title" style="margin-top:18px;">
+        <span>White Balance &amp; Axis Calibration</span>
+        <span class="tag">CALIBRATED 60:70:120</span>
+      </div>
+      <div class="slider-grid">
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Red Trim</span><span class="val" id="vR">0.50</span></div>
+          <input id="sR" class="r-slider" type="range" min="0.10" max="1.00" step="0.02" value="0.50"
+                 oninput="sendUpdate({r_trim: parseFloat(this.value)})" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Green Trim</span><span class="val" id="vG">0.58</span></div>
+          <input id="sG" class="g-slider" type="range" min="0.10" max="1.00" step="0.02" value="0.58"
+                 oninput="sendUpdate({g_trim: parseFloat(this.value)})" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Blue Trim</span><span class="val" id="vB">1.00</span></div>
+          <input id="sB" class="b-slider" type="range" min="0.10" max="1.00" step="0.02" value="1.00"
+                 oninput="sendUpdate({b_trim: parseFloat(this.value)})" />
+        </div>
+      </div>
+
+      <div class="toggles">
+        <button id="invXBtn" class="btn" onclick="toggleFlag('invert_x')">Invert X: ON</button>
+        <button id="invYBtn" class="btn" onclick="toggleFlag('invert_y')">Invert Y: OFF</button>
+        <button id="swapRbBtn" class="btn" onclick="toggleFlag('swap_rb')">Swap R↔B: ON</button>
+        <button class="btn primary" onclick="saveConfig()">Save Config</button>
+        <button class="btn red" onclick="sendUpdate({laser_enabled: false})">Blackout</button>
+        <span id="toast" class="toast"></span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+let state = {};
+let ws = null;
+const canvas = document.getElementById('scope');
+const ctx = canvas.getContext('2d');
+
+function connectWS() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(`${proto}://${location.host}/ws`);
+  ws.onopen = () => {
+    document.getElementById('toast').textContent = 'WS LINKED';
+    setTimeout(() => { document.getElementById('toast').textContent = ''; }, 1500);
+  };
+  ws.onmessage = (ev) => {
+    const msg = JSON.parse(ev.data);
+    if (msg.type === 'state') {
+      state = msg.state;
+      renderStateUI();
+    } else if (msg.type === 'preview') {
+      drawPreview(msg);
+    }
+  };
+  ws.onclose = () => {
+    document.getElementById('dacPill').textContent = 'WS RECONNECTING...';
+    document.getElementById('dacPill').className = 'pill warn';
+    setTimeout(connectWS, 1200);
+  };
+}
+
+function sendUpdate(patch) {
+  if (ws && ws.readyState === WebSocket.OPEN) {
+    ws.send(JSON.stringify({ type: 'update', patch }));
+  } else {
+    fetch('/api/state', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+    }).then(r => r.json()).then(s => { state = s; renderStateUI(); });
+  }
+}
+
+function toggleLaser() {
+  sendUpdate({ laser_enabled: !state.laser_enabled });
+}
+
+function toggleFlag(key) {
+  sendUpdate({ [key]: !state[key] });
+}
+
+function sendCustomText() {
+  const raw = document.getElementById('customText').value;
+  sendUpdate({ text: raw.replace(/\\n/g, '\n'), scene: 'text', cue_loop: false });
+}
+
+function fireCue(text) {
+  document.getElementById('customText').value = text.replace(/\n/g, '\\n');
+  sendUpdate({ text, scene: 'text', cue_loop: false });
+}
+
+function saveConfig() {
+  fetch('/api/save', { method: 'POST' })
+    .then(r => r.json())
+    .then(d => {
+      const el = document.getElementById('toast');
+      el.textContent = d.ok ? 'SAVED projector_config.json' : 'SAVE FAILED';
+      setTimeout(() => { el.textContent = ''; }, 2500);
+    });
+}
+
+function renderStateUI() {
+  const dacPill = document.getElementById('dacPill');
+  dacPill.textContent = state.dac_connected ? `DAC: ${state.dac_name}` : `MODE: ${state.dac_name}`;
+  dacPill.className = state.dac_connected ? 'pill ok' : 'pill warn';
+
+  const armBtn = document.getElementById('armBtn');
+  const badge = document.getElementById('standbyBadge');
+  if (state.laser_enabled) {
+    armBtn.textContent = '◉ LASER LIVE — PRESS SPACE TO BLACKOUT';
+    armBtn.className = 'armed';
+    badge.textContent = '● LASER LIVE';
+    badge.className = 'standby-badge live';
+  } else {
+    armBtn.textContent = '○ STANDBY — CLICK OR SPACE TO ARM';
+    armBtn.className = '';
+    badge.textContent = 'BLACKOUT / STANDBY';
+    badge.className = 'standby-badge';
+  }
+
+  document.getElementById('sceneTag').textContent = (state.scene || '').toUpperCase();
+
+  // Rebuild scene pads dynamically whenever hot-reload adds/updates scenes
+  const grid = document.getElementById('sceneGrid');
+  const sceneSig = JSON.stringify(state.scenes || []);
+  if (grid.dataset.sig !== sceneSig && state.scenes) {
+    grid.dataset.sig = sceneSig;
+    grid.innerHTML = '';
+    state.scenes.forEach(sc => {
+      const btn = document.createElement('button');
+      btn.className = 'scene-pad';
+      btn.dataset.id = sc.id;
+      btn.onclick = () => sendUpdate({ scene: sc.id });
+      btn.innerHTML = `<span class="hotkey">${sc.key}</span><div class="sname">${sc.name}</div><div class="sdesc">${sc.desc}</div>`;
+      grid.appendChild(btn);
+    });
+  }
+  Array.from(grid.children).forEach(el => {
+    el.classList.toggle('active', el.dataset.id === state.scene);
+  });
+
+  // Rebuild program cues dynamically on hot-reload
+  const cueGrid = document.getElementById('cueGrid');
+  const cueSig = JSON.stringify(state.cues || []);
+  if (cueGrid.dataset.sig !== cueSig && state.cues) {
+    cueGrid.dataset.sig = cueSig;
+    cueGrid.innerHTML = '';
+    state.cues.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'cue-btn';
+      b.textContent = c.label;
+      b.onclick = () => fireCue(c.text);
+      cueGrid.appendChild(b);
+    });
+  }
+
+  // Sync text box only when not focused
+  const txtEl = document.getElementById('customText');
+  if (document.activeElement !== txtEl && state.text !== undefined) {
+    txtEl.value = state.text.replace(/\n/g, '\\n');
+  }
+
+  // Sliders & toggles
+  document.getElementById('sBright').value = state.brightness;
+  document.getElementById('vBright').textContent = `${Math.round(state.brightness * 100)}%`;
+  document.getElementById('sScale').value = state.scale;
+  document.getElementById('vScale').textContent = `${Math.round(state.scale * 100)}%`;
+  document.getElementById('sPps').value = state.pps;
+  document.getElementById('vPps').textContent = `${state.pps}`;
+  document.getElementById('sDensity').value = state.density;
+  document.getElementById('vDensity').textContent = `${Math.round(state.density * 100)}%`;
+  document.getElementById('sSpeed').value = state.speed;
+  document.getElementById('vSpeed').textContent = `${Number(state.speed).toFixed(1)}x`;
+  document.getElementById('sR').value = state.r_trim;
+  document.getElementById('vR').textContent = Number(state.r_trim).toFixed(2);
+  document.getElementById('sG').value = state.g_trim;
+  document.getElementById('vG').textContent = Number(state.g_trim).toFixed(2);
+  document.getElementById('sB').value = state.b_trim;
+  document.getElementById('vB').textContent = Number(state.b_trim).toFixed(2);
+
+  document.getElementById('autoInt').value = state.auto_interval;
+  document.getElementById('autoIntVal').textContent = `${Math.round(state.auto_interval)}s`;
+
+  const autoBtn = document.getElementById('autoBtn');
+  autoBtn.textContent = `Auto-Show: ${state.auto_mode ? 'ON' : 'OFF'}`;
+  autoBtn.classList.toggle('active', !!state.auto_mode);
+
+  const cueLoopBtn = document.getElementById('cueLoopBtn');
+  cueLoopBtn.textContent = `Loop All Texts: ${state.cue_loop ? 'ON' : 'OFF'}`;
+  cueLoopBtn.classList.toggle('active', !!state.cue_loop);
+  document.getElementById('cueInt').value = state.cue_interval;
+  document.getElementById('cueIntVal').textContent = `${Number(state.cue_interval).toFixed(1)}s`;
+
+  const audioBtn = document.getElementById('audioBtn');
+  audioBtn.textContent = `Audio Reactive: ${state.audio_reactive ? 'ON' : 'OFF'}`;
+  audioBtn.classList.toggle('active', !!state.audio_reactive);
+
+  const invX = document.getElementById('invXBtn');
+  invX.textContent = `Invert X: ${state.invert_x ? 'ON' : 'OFF'}`;
+  invX.classList.toggle('active', !!state.invert_x);
+
+  const invY = document.getElementById('invYBtn');
+  invY.textContent = `Invert Y: ${state.invert_y ? 'ON' : 'OFF'}`;
+  invY.classList.toggle('active', !!state.invert_y);
+
+  const swapRb = document.getElementById('swapRbBtn');
+  swapRb.textContent = `Swap R↔B: ${state.swap_rb ? 'ON' : 'OFF'}`;
+  swapRb.classList.toggle('active', !!state.swap_rb);
+}
+
+function drawPreview(msg) {
+  const w = canvas.width, h = canvas.height;
+  // Subtle CRT phosphor persistence trail
+  ctx.fillStyle = 'rgba(4, 6, 5, 0.58)';
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle graticule crosshair
+  ctx.strokeStyle = 'rgba(57, 255, 20, 0.08)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
+  ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
+  ctx.stroke();
+
+  const scalePx = (w * 0.44);
+  const cx = w / 2, cy = h / 2;
+  const dim = msg.laser_enabled ? 1.0 : 0.42;
+
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  for (const st of (msg.strokes || [])) {
+    if (st.length < 2) continue;
+    for (let i = 0; i < st.length - 1; i++) {
+      const p0 = st[i], p1 = st[i + 1];
+      // Boost display RGB so dim hardware-safe brightness still looks vivid on the CRT monitor
+      const peak = Math.max(p0[2], p0[3], p0[4], 1);
+      const boost = Math.min(3.0, 220 / peak) * dim;
+      const r = Math.min(255, Math.round(p0[2] * boost));
+      const g = Math.min(255, Math.round(p0[3] * boost));
+      const b = Math.min(255, Math.round(p0[4] * boost));
+
+      const x0 = cx + p0[0] * scalePx;
+      const y0 = cy - p0[1] * scalePx;
+      const x1 = cx + p1[0] * scalePx;
+      const y1 = cy - p1[1] * scalePx;
+
+      ctx.strokeStyle = `rgb(${r},${g},${b})`;
+      ctx.shadowColor = `rgb(${r},${g},${b})`;
+      ctx.shadowBlur = msg.laser_enabled ? 10 : 3;
+      ctx.lineWidth = msg.laser_enabled ? 2.4 : 1.6;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+    }
+  }
+  ctx.shadowBlur = 0;
+
+  document.getElementById('tFps').textContent = Number(msg.fps).toFixed(1);
+  document.getElementById('tPts').textContent = msg.points;
+  document.getElementById('tPps').textContent = `${Math.round(msg.pps / 1000)}k`;
+  document.getElementById('tAudio').textContent = state.audio_reactive
+    ? `${Math.round(msg.audio_level * 100)}%`
+    : 'OFF';
+  document.getElementById('vuBar').style.width = `${Math.min(100, Math.round(msg.audio_level * 100))}%`;
+}
+
+// Keyboard shortcuts (ignored while typing inside input)
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+    if (e.key === 'Enter') sendCustomText();
+    return;
+  }
+  if (e.code === 'Space') {
+    e.preventDefault();
+    toggleLaser();
+  } else if (/^[0-9]$/.test(e.key) && state.scenes) {
+    const sc = state.scenes.find(s => s.key === e.key);
+    if (sc) sendUpdate({ scene: sc.id });
+  } else if (e.key === 'a' || e.key === 'A') {
+    toggleFlag('auto_mode');
+  } else if (e.key === 'v' || e.key === 'V') {
+    toggleFlag('audio_reactive');
+  }
+});
+
+connectWS();
+</script>
+</body>
+</html>
