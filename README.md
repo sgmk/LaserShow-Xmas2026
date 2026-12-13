@@ -69,7 +69,7 @@ Open **`http://localhost:8080`** (or `http://<your-lan-ip>:8080` from a phone) a
 - **White-balance calibration:** `python3 calibrate_white.py --mode white`
 - **Export neon GIFs:** `./export_gifs.py` (or `./export_gifs.py --skip-existing` to only render newly added scenes)
 
-See [NOTES.md](NOTES.md) for full hardware calibration findings and the complete list of all 46 scenes.
+See [NOTES.md](NOTES.md) for full hardware calibration findings and [PROMPTS.md](PROMPTS.md) for the complete verbatim prompt log from the night.
 
 ---
 
