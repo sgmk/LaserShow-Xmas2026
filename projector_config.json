@@ -4,15 +4,15 @@
   "swap_rb": true,
   "white_reference_rgb": [
     120,
-    70,
-    60
+    110,
+    79
   ],
   "channel_scale": {
     "r": 1.0,
-    "g": 0.5833,
-    "b": 0.5
+    "g": 0.92,
+    "b": 0.66
   },
-  "default_pps": 33000,
-  "default_scale": 0.53,
-  "default_density": 0.95
+  "default_pps": 32000,
+  "default_scale": 0.61,
+  "default_density": 0.55
 }
